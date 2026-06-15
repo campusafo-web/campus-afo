@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Estiu 2026 - AFO Futbol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            color: #1a1a1a;
+        }
+        .container { max-width: 700px; margin: 0 auto; padding: 24px; padding-top: 80px; padding-bottom: 140px; min-height: 100vh; }
+        h1, h2 { font-family: 'Anton', sans-serif; font-weight: 900; color: #1a1a1a; letter-spacing: 1px; text-transform: uppercase; }
+        h2 { font-size: 28px; margin: 32px 0 20px; }
+        h3 { font-size: 18px; margin: 16px 0 12px; }
+        .btn { 
+            padding: 14px 20px; 
+            margin: 8px 0;
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            font-size: 14px;
+            transition: all 0.2s;
+            width: 100%;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-campus { color: white; font-size: 16px; margin-bottom: 12px; }
+        .btn-menu { background: #f0f0f0; color: #1a1a1a; padding: 16px; }
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 16px; 
+            margin: 16px 0; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #f0f0f0;
+        }
+        .card-header { background: #f9f9f9; padding: 12px; margin: -20px -20px 16px; border-radius: 16px 16px 0 0; font-weight: 700; }
+        .badge { 
+            display: inline-block; 
+            padding: 6px 14px; 
+            border-radius: 12px; 
+            font-size: 12px; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .back-btn { 
+            padding: 8px 16px; 
+            background: white; 
+            border: 1px solid #e0e0e0; 
+            border-radius: 12px;
+            margin-bottom: 16px; 
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+        }
+        .bottom-menu { 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            right: 0; 
+            background: white; 
+            border-top: 2px solid #ffd700;
+            display: grid; 
+            grid-template-columns: repeat(6, 1fr); 
+            gap: 0;
+            z-index: 999;
+            box-shadow: 0 -2px 12px rgba(0,0,0,0.1);
+        }
+        .bottom-menu-btn { 
+            padding: 12px 8px; 
+            border: none; 
+            background: white; 
+            cursor: pointer; 
+            font-size: 11px; 
+            text-align: center;
+            transition: all 0.2s;
+            border-right: 1px solid #f0f0f0;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .bottom-menu-btn:last-child { border-right: none; }
+        .bottom-menu-btn:hover { background: #f0f0f0; }
+        .bottom-menu-btn-icon { font-size: 20px; margin-bottom: 4px; display: block; }
+        .view-toggle-btn {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 1000;
+            padding: 10px 14px;
+            background: #ffffff;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            color: #1a1a1a;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+        }
+        .view-toggle-btn:hover {
+            border-color: #999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            transform: translateY(-1px);
+        }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+        .menu-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .menu-item { padding: 16px; background: #f9f9f9; border-radius: 12px; text-align: center; border: 1px solid #e8e8e8; cursor: pointer; transition: all 0.2s; }
+        .menu-item:hover { background: #f0f0f0; transform: translateY(-2px); }
+        .list-item { padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+        .list-item:last-child { border-bottom: none; }
+        .timeline { margin: 20px 0; }
+        .timeline-item { 
+            display: flex; 
+            gap: 12px; 
+            padding: 12px; 
+            background: #f9f9f9;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+        .timeline-emoji { font-size: 24px; min-width: 30px; text-align: center; }
+        .timeline-content { flex: 1; }
+        .timeline-time { font-weight: 700; color: #666; font-size: 12px; }
+        .timeline-activity { font-weight: 600; }
+        .info-highlight {
+            background: #f0f0f0;
+            border-left: 6px solid #ff9800;
+            padding: 14px;
+            border-radius: 10px;
+            margin: 12px 0;
+            font-weight: 600;
+        }
+        .info-important {
+            background: #ffebee;
+            border-left: 6px solid #e91e63;
+            padding: 14px;
+            border-radius: 10px;
+            margin: 12px 0;
+            color: #c2185b;
+            font-weight: 600;
+        }
+        .info-success {
+            background: #e8f5e9;
+            border-left: 6px solid #4caf50;
+            padding: 14px;
+            border-radius: 10px;
+            margin: 12px 0;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        .info-blue {
+            background: #e3f2fd;
+            border-left: 6px solid #2196f3;
+            padding: 14px;
+            border-radius: 10px;
+            margin: 12px 0;
+            color: #1565c0;
+            font-weight: 600;
+        }
+        .color-box { 
+            display: inline-block; 
+            padding: 14px; 
+            border-radius: 12px; 
+            margin: 8px 0;
+            border: 2px solid;
+            border-left: 6px solid;
+        }
+        #app { position: relative; }
+        .fixed-back { position: fixed; top: 24px; left: 24px; z-index: 100; }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    
+    <script>
+        const appState = {
+            selectedCampus: null,
+            currentPage: 'campus'
+        };
+
+        const campuses = [
+            { id: 'torello', name: 'Torelló', emoji: '🔴', color: '#ff6b6b', whatsapp: '+34695438162' },
+            { id: 'santa_eugenia', name: 'Santa Eugenia', emoji: '🟡', color: '#FFD700', whatsapp: '+34603753582' },
+            { id: 'manlleu', name: 'Manlleu', emoji: '🟠', color: '#ff8c42', whatsapp: '+34654259624' },
+            { id: 'roda_ter', name: 'Roda de Ter', emoji: '🔵', color: '#4a9eff', whatsapp: '+34658128634' },
+            { id: 'ribes_freser', name: 'Ribes de Freser', emoji: '🟢', color: '#52c41a', whatsapp: '+34649097065' }
+        ];
+
+        const database = {
+            quePortar: {
+                diario: [
+                    '🎒 Suc + Fruita + cantimplorar Aigua',
+                    '👕 Roba CAMPUS AFO 2026 (samarrerta groga + pantalo negre)',
+                    '📝 Roba identificada amb nom i cognoms',
+                    '🥞 Esmorzar saludable'
+                ],
+                piscina: [
+                    '🩱 Banyador/a',
+                    '🏖️ Tovallola',
+                    '👟 Xancles',
+                    '☀️ Protector solar',
+                    '🧢 Gorra'
+                ]
+            },
+            horari: {
+                arribada: 'A partir de les 8:50',
+                sortida: 'Sortida a les 13:00',
+                nota: 'ACOLLIDA a partir de les 8:00'
+            },
+            estructura: [
+                { time: '09:00', emoji: '✈️', activity: 'ARRIBADA I REBUDA' },
+                { time: '-', emoji: '🔥', activity: 'Activació coordinativa' },
+                { time: '-', emoji: '⚽', activity: 'Entrenament integral AFO' },
+                { time: '-', emoji: '🍎', activity: 'Esmorzar i descans' },
+                { time: '-', emoji: '🎯', activity: 'Training PRO' },
+                { time: '-', emoji: '🎮', activity: 'Jocs i activitats' },
+                { time: '13:00', emoji: '👋', activity: 'RECOLLIDA I SORTIDA' }
+            ],
+            piscinaPorCampus: {
+                torello: {
+                    assistencia: '2-4 dies/setmana grups reduïts',
+                    important: 'posar articles piscina cada dia',
+                    nota: 'Tota la informacio que s hagin de notificar al respecte sobre la piscina, us la farem arribar via al canal WhatsApp informatiu'
+                },
+                santa_eugenia: {
+                    assistencia: 'dimarts i dijous + un tercer dia divendres opcional si tenim onada de calor',
+                    horari: '11:45 a 13:00',
+                    recollida: 'camping park santa Eugenia',
+                    nota: 'Tota la informacio que sha de notificar al respecte sobre la piscina i si es fa o no assistencia el divendres de la setmana, us la farem arribar via al canal WhatsApp informatiu'
+                },
+                manlleu: {
+                    assistencia: 'dimarts i dijous + dilluns opcional per si tenim onada forta de calor',
+                    horari: '11:30 a 13:00',
+                    recollida: 'piscina municipal de Manlleu',
+                    dimarts: 'assistencia petits-mitjans',
+                    dijous: 'assistencia mitjans i grans',
+                    dilluns: 'opcional per si tenim onada fora de calor podrem assistir a la piscina',
+                    nota: 'Tota la informacio que hem de detallar sobre quins grups i quins dies van a la pisicna per edats, us la farem arribar via al canal WhatsApp informatiu'
+                },
+                roda_ter: {
+                    assistencia: '2-4 dies/setmana grups reduïts',
+                    important: 'posar articles piscina cada dia per si tenim onada forta de calor poder assistir a la piscina en tot moment',
+                    nota: 'Tota la informacio que s hagin de notificar al respecte sobre la piscina, us la farem arribar via al canal WhatsApp informatiu'
+                },
+                ribes_freser: {
+                    assistencia: '3-5 dies/setmana de 11:45 a 13:00',
+                    important: 'posar articles piscina cada dia per si tenim onada forta de calor poder assistir a la piscina en tot moment',
+                    nota: 'Tota la informacio que s hagin de notificar al respecte sobre la piscina, us la farem arribar via al canal WhatsApp informatiu'
+                }
+            },
+            ubicaciones: {
+                torello: {
+                    info: 'Tots els dies',
+                    arribada: 'Camp Municipal de Torelló',
+                    sortida: 'Camp Municipal de Torelló'
+                },
+                santa_eugenia: {
+                    info1: 'Dilluns, dimecres i divendres',
+                    arribada1: 'Camp Municipal Santa Eugenia (Pep Aleix)',
+                    sortida1: 'Camp Municipal Santa Eugenia (Pep Aleix)',
+                    info2: 'Dimarts i dijous',
+                    arribada2: 'Camp Municipal Santa Eugenia (Pep Aleix)',
+                    sortida2: 'Piscina camping santa eugenia park'
+                },
+                manlleu: {
+                    info1: 'Dilluns, dimecres i divendres',
+                    arribada1: 'Camp Municipal Manlleu',
+                    sortida1: 'Camp Municipal Manlleu',
+                    info2: 'Dimarts',
+                    sortida2: 'Piscina Municipal Manlleu (grups petits-mitjans)',
+                    info3: 'Dijous',
+                    sortida3: 'Piscina Municipal Manlleu (grups mitjans-grans)'
+                },
+                roda_ter: {
+                    info: 'Tots els dies',
+                    arribada: 'Camp Municipal Roda de Ter',
+                    sortida: 'Camp Municipal Roda de Ter'
+                },
+                ribes_freser: {
+                    info: 'Tots els dies',
+                    arribada: 'Camp Municipal Ribes de Freser',
+                    sortida: 'Camp Municipal Ribes de Freser'
+                }
+            },
+            excursioPorCampus: {
+                torello: [
+                    {
+                        nom: 'WATER WORLD',
+                        data: 'Dijous 16 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        info: 'L excursió del Water World Park és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026. Previament a la data de l excursió, us farem arribar el formulari de participació i us detallarem la forma de pagament. Tot pel grup de WhatsApp informatiu. 45€ tot inclòs'
+                    },
+                    {
+                        nom: 'NOVETAT EXCURSIÓ CAMPUS',
+                        data: 'Dilluns 20 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        isNovetat: true,
+                        info: 'Realitzarem una caminada durant bona part de la jornada pels camins més bonics del nostre entorn proper. Cal portar: bambes, gorra, protector solar, esmorzar, aigua, fruita, banyador, tovallola i xancles lligades. Us farem un recordatori previ pel grup de WhatsApp informatiu.'
+                    },
+                    {
+                        nom: 'NIT DE BIVAC',
+                        data: 'Entre 20 i 22 de juliol',
+                        confirmed: false,
+                        status: 'PENDENT DE CONFIRMACIO',
+                        info: 'Realitzarem gincana i jocs en grups. La Nit de Bivac és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026. El dia exacte de realització será informat a les famílies prèviament pel grup de WhatsApp informatiu.'
+                    }
+                ],
+                santa_eugenia: [
+                    {
+                        nom: 'WATER WORLD',
+                        data: 'Dijous 16 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        info: 'L excursió del Water World Park és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026. Previament a la data de l excursió, us farem arribar el formulari de participació i us detallarem la forma de pagament. Tot pel grup de WhatsApp informatiu. 45€ tot inclòs'
+                    },
+                    {
+                        nom: 'NOVETAT EXCURSIÓ CAMPUS',
+                        data: 'Dilluns 20 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        isNovetat: true,
+                        info: 'Realitzarem una caminada durant bona part de la jornada pels camins més bonics del nostre entorn proper. Cal portar: bambes, gorra, protector solar, esmorzar, aigua, fruita, banyador, tovallola i xancles lligades.'
+                    },
+                    {
+                        nom: 'NIT DE BIVAC',
+                        data: 'Entre 20 i 22 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        info: 'Us confirmarem al dia i les hores uns dies previs a la jornada de la nit de bivac. Realitzarem gincana i jocs en grups. La Nit de Bivac és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026.'
+                    }
+                ],
+                manlleu: [
+                    {
+                        nom: 'WATER WORLD',
+                        data: 'Dijous 16 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        info: 'L excursió del Water World Park és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026. Previament a la data de l excursió, us farem arribar el formulari de participació i us detallarem la forma de pagament. Tot pel grup de WhatsApp informatiu. 45€ tot inclòs'
+                    },
+                    {
+                        nom: 'NOVETAT EXCURSIÓ CAMPUS',
+                        data: 'Dilluns 20 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        isNovetat: true,
+                        info: 'Realitzarem una caminada durant bona part de la jornada pels camins més bonics del nostre entorn proper. Cal portar: bambes, gorra, protector solar, esmorzar, aigua, fruita, banyador, tovallola i xancles lligades.'
+                    },
+                    {
+                        nom: 'NIT DE BIVAC',
+                        data: 'Entre 20 i 22 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        info: 'Us confirmarem al dia i les hores uns dies previs a la jornada de la nit de bivac. Realitzarem gincana i jocs en grups. La Nit de Bivac és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026.'
+                    }
+                ],
+                roda_ter: [
+                    {
+                        nom: 'WATER WORLD',
+                        data: 'Dijous 16 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        info: 'L excursió del Water World Park és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026. Previament a la data de l excursió, us farem arribar el formulari de participació i us detallarem la forma de pagament. Tot pel grup de WhatsApp informatiu. 45€ tot inclòs'
+                    },
+                    {
+                        nom: 'NOVETAT EXCURSIÓ CAMPUS',
+                        data: 'Dilluns 20 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        isNovetat: true,
+                        info: 'Realitzarem una caminada durant bona part de la jornada pels camins més bonics del nostre entorn proper. Cal portar: bambes, gorra, protector solar, esmorzar, aigua, fruita, banyador, tovallola i xancles lligades.'
+                    },
+                    {
+                        nom: 'NIT DE BIVAC',
+                        data: 'Entre 20 i 22 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        info: 'Us confirmarem al dia i les hores uns dies previs a la jornada de la nit de bivac. Realitzarem gincana i jocs en grups. La Nit de Bivac és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026.'
+                    }
+                ],
+                ribes_freser: [
+                    {
+                        nom: 'WATER WORLD',
+                        data: 'Dijous 16 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        info: 'L excursió del Water World Park és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026. Previament a la data de l excursió, us farem arribar el formulari de participació i us detallarem la forma de pagament. Tot pel grup de WhatsApp informatiu. 45€ tot inclòs'
+                    },
+                    {
+                        nom: 'NOVETAT EXCURSIÓ CAMPUS',
+                        data: 'Dilluns 20 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        isNovetat: true,
+                        info: 'Realitzarem una caminada durant bona part de la jornada pels camins més bonics del nostre entorn proper. Cal portar: bambes, gorra, protector solar, esmorzar, aigua, fruita, banyador, tovallola i xancles lligades.'
+                    },
+                    {
+                        nom: 'NIT DE BIVAC',
+                        data: 'Entre 20 i 22 de juliol',
+                        confirmed: true,
+                        status: 'CONFIRMADA',
+                        info: 'Us confirmarem al dia i les hores uns dies previs a la jornada de la nit de bivac. Realitzarem gincana i jocs en grups. La Nit de Bivac és oberta a tots els nens i nenes que hagin participat en qualsevol de les setmanes de campus d estiu del 2026.'
+                    }
+                ]
+            },
+            xarxes: {
+                handle: '@AFOFUTBOL',
+                info: 'Podeu seguir el dia a dia del campus amb fotos, videos i moments especials.'
+            }
+        };
+
+        function renderCampusSelection() {
+            return '<p style="text-align: center; font-size: 14px; font-weight: 700; color: #666; margin: 20px 0 4px 0; letter-spacing: 1px;">INFO DESTACADA</p>' +
+                   '<h1 style="text-align: center; font-size: 56px; font-weight: 900; margin: 0; color: #000000; letter-spacing: 2px;">CAMPUS AFO</h1>' +
+                   '<h2 style="text-align: center; margin: 0 0 50px 0; font-size: 56px; font-weight: 900; color: #000000; letter-spacing: 2px;">ESTIU 2026</h2>' +
+                   '<p style="text-align: center; margin-bottom: 30px; color: #666; font-size: 16px;">Selecciona la teva seu de campus:</p>' +
+                   campuses.map(c => '<button class="btn btn-campus" style="background: ' + c.color + ';" onclick="selectCampus(\'' + c.id + '\')">' + c.emoji + ' ' + c.name + '</button>').join('');
+        }
+
+        function selectCampus(campusId) {
+            appState.selectedCampus = campuses.find(c => c.id === campusId);
+            appState.currentPage = 'menu';
+            render();
+        }
+
+        function renderMenuPrincipal() {
+            const menuItems = [
+                { id: 'quePortar', label: 'Que cal portar?', emoji: '👕' },
+                { id: 'horari', label: 'Horaris - Arribades i Sortides', emoji: '⏰' },
+                { id: 'estructura', label: 'Estructura del dia', emoji: '📅' },
+                { id: 'piscina', label: 'Piscina', emoji: '🏊' },
+                { id: 'activitats', label: 'Activitats Extres', emoji: '🚌' },
+                { id: 'xarxes', label: 'Segueix-nos', emoji: '📱' }
+            ];
+            
+            const whatsappNumber = appState.selectedCampus.whatsapp.replace('+', '');
+            const whatsappText = 'Hola%20AFO%20Futbol';
+            const whatsappLink = 'https://wa.me/' + whatsappNumber + '?text=' + whatsappText;
+            
+            return '<button class="back-btn" onclick="goBack()">Enrere</button>' +
+                   '<h2 style="margin-top: 0; border-left: 6px solid ' + appState.selectedCampus.color + '; padding-left: 12px;">Menu Principal</h2>' +
+                   '<div class="menu-grid">' +
+                   menuItems.map(item => '<div class="menu-item" onclick="appState.currentPage = \'' + item.id + '\'; render();">' + item.emoji + '<br>' + item.label + '</div>').join('') +
+                   '</div>' +
+                   '<button class="back-btn" onclick="goBack();" style="width: 100%; margin-top: 30px;">Enrere</button>' +
+                   '<button style="width: 70%; margin: 12px auto; display: block; padding: 12px; background: ' + appState.selectedCampus.color + '; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: \'Montserrat\', sans-serif; transition: all 0.2s;" onclick="window.open(\'' + whatsappLink + '\', \'_blank\');">💬 WHATSAPP ' + appState.selectedCampus.name.toUpperCase() + '</button>';
+        }
+
+        function renderQuePortar() {
+            return '<button class="back-btn" onclick="appState.currentPage = \'menu\'; render();">Enrere</button>' +
+                   '<h2>👕 Que cal portar?</h2>' +
+                   '<div class="card"><div class="card-header" style="background: linear-gradient(135deg, #4a9eff 0%, #2e7fcc 100%); color: white;">📅 Cada dia</div><div class="card-content">' +
+                   database.quePortar.diario.map(item => '<div style="padding: 10px 0; border-bottom: 1px solid #f0f0f0;"><strong>' + item + '</strong></div>').join('') +
+                   '</div></div>' +
+                   '<div class="card"><div class="card-header" style="background: linear-gradient(135deg, #ffa500 0%, #e68900 100%); color: white;">🏊 Per a la piscina</div><div class="card-content">' +
+                   database.quePortar.piscina.map(item => '<div style="padding: 10px 0; border-bottom: 1px solid #f0f0f0;"><strong>' + item + '</strong></div>').join('') +
+                   '</div></div>';
+        }
+
+        function renderHorari() {
+            const campusId = appState.selectedCampus.id;
+            const ubicacion = database.ubicaciones[campusId];
+            
+            let html = '<button class="back-btn" onclick="appState.currentPage = \'menu\'; render();">Enrere</button>' +
+                       '<h2>⏰ Horaris - Arribades i Sortides</h2>' +
+                       '<div class="card"><div class="card-header">Horari general</div><div class="card-content">' +
+                       '<div class="info-highlight">📍 Arribada: <strong>' + database.horari.arribada + '</strong></div>' +
+                       '<div class="info-highlight">📍 Sortida: <strong>' + database.horari.sortida + '</strong></div>' +
+                       '<div class="info-important" style="border-left-color: #e91e63; background: #fce4ec;">📌 <strong>ACOLLIDA a partir de les 8:00</strong></div></div></div>';
+            
+            // Ubicaciones específicas por pueblo - Esquemático
+            html += '<h3 style="margin-top: 24px; margin-bottom: 16px; padding: 10px; background: linear-gradient(135deg, #4a9eff 0%, #2e7fcc 100%); color: white; border-radius: 10px;">📍 Ubicacions per dia</h3>';
+            
+            if (campusId === 'torello') {
+                html += '<div class="card">' +
+                        '<div style="padding: 12px; background: #f0f0f0; border-radius: 10px; margin-bottom: 12px;">' +
+                        '<strong style="color: #1a1a1a;">Tots els dies</strong>' +
+                        '</div>' +
+                        '<p><strong>📍 Arribada:</strong> ' + ubicacion.arribada + '</p>' +
+                        '<p><strong>📍 Sortida:</strong> ' + ubicacion.sortida + '</p>' +
+                        '</div>';
+            } else if (campusId === 'santa_eugenia') {
+                html += '<div class="card">' +
+                        '<div style="padding: 12px; background: #e3f2fd; border-radius: 10px; margin-bottom: 12px;">' +
+                        '<strong style="color: #1565c0;">Dilluns, dimecres i divendres</strong>' +
+                        '</div>' +
+                        '<p><strong>📍 Arribada:</strong> ' + ubicacion.arribada1 + '</p>' +
+                        '<p><strong>📍 Sortida:</strong> ' + ubicacion.arribada1 + '</p>' +
+                        '</div>' +
+                        '<div class="card" style="margin-top: 12px;">' +
+                        '<div style="padding: 12px; background: #f3e5f5; border-radius: 10px; margin-bottom: 12px;">' +
+                        '<strong style="color: #7b1fa2;">Dimarts i dijous</strong>' +
+                        '</div>' +
+                        '<p><strong>📍 Arribada:</strong> ' + ubicacion.arribada2 + '</p>' +
+                        '<p><strong>📍 Sortida:</strong> ' + ubicacion.sortida2 + '</p>' +
+                        '</div>';
+            } else if (campusId === 'manlleu') {
+                html += '<div class="card">' +
+                        '<div style="padding: 12px; background: #e3f2fd; border-radius: 10px; margin-bottom: 12px;">' +
+                        '<strong style="color: #1565c0;">Dilluns, dimecres i divendres - TOTS ELS PARTICIPANTS</strong>' +
+                        '</div>' +
+                        '<p><strong>📍 Arribada:</strong> Camp Municipal Manlleu</p>' +
+                        '<p><strong>📍 Sortida:</strong> Camp Municipal Manlleu</p>' +
+                        '</div>' +
+                        '<div class="card" style="margin-top: 12px;">' +
+                        '<div style="padding: 12px; background: #f3e5f5; border-radius: 10px; margin-bottom: 12px;">' +
+                        '<strong style="color: #7b1fa2;">Dimarts - Piscina (GRUP PETITS-MITJANS)</strong>' +
+                        '</div>' +
+                        '<p><strong>📍 Arribada:</strong> Camp Municipal Manlleu</p>' +
+                        '<p><strong>📍 Sortida:</strong> Piscina Municipal Manlleu (grups petits-mitjans)</p>' +
+                        '</div>' +
+                        '<div class="card" style="margin-top: 12px;">' +
+                        '<div style="padding: 12px; background: #ffe0b2; border-radius: 10px; margin-bottom: 12px;">' +
+                        '<strong style="color: #e65100;">Dijous - Piscina (GRUP MITJANS-GRANS)</strong>' +
+                        '</div>' +
+                        '<p><strong>📍 Arribada:</strong> Camp Municipal Manlleu</p>' +
+                        '<p><strong>📍 Sortida:</strong> Piscina Municipal Manlleu (grups mitjans-grans)</p>' +
+                        '</div>';
+            } else {
+                html += '<div class="card">' +
+                        '<div style="padding: 12px; background: #f0f0f0; border-radius: 10px; margin-bottom: 12px;">' +
+                        '<strong style="color: #1a1a1a;">Tots els dies</strong>' +
+                        '</div>' +
+                        '<p><strong>📍 Arribada:</strong> ' + ubicacion.arribada + '</p>' +
+                        '<p><strong>📍 Sortida:</strong> ' + ubicacion.sortida + '</p>' +
+                        '</div>';
+            }
+            
+            return html;
+        }
+
+        function renderEstructura() {
+            let html = '<button class="back-btn" onclick="appState.currentPage = \'menu\'; render();">Enrere</button>' +
+                       '<h2>📅 Estructura del dia</h2>' +
+                       '<div class="timeline">';
+            
+            database.estructura.forEach((item, index) => {
+                const isImportant = item.time !== '-';
+                const bgStyle = isImportant ? 'background: #f0f0f0; border-left: 6px solid #ff9800;' : 'background: #f9f9f9;';
+                const timeStyle = isImportant ? 'color: #ff9800; font-weight: 900;' : 'color: #666; font-weight: 600;';
+                
+                html += '<div class="timeline-item" style="' + bgStyle + '">' +
+                        '<div class="timeline-emoji">' + item.emoji + '</div>' +
+                        '<div class="timeline-content">' +
+                        '<div class="timeline-activity"><strong>' + item.activity + '</strong></div>' +
+                        '<div style="font-size: 13px; ' + timeStyle + '">' + (item.time !== '-' ? '⏰ ' + item.time : '') + '</div>' +
+                        '</div></div>';
+            });
+            
+            html += '</div>';
+            return html;
+        }
+
+        function renderPiscina() {
+            const campusId = appState.selectedCampus.id;
+            const piscInfo = database.piscinaPorCampus[campusId];
+            
+            let html = '<button class="back-btn" onclick="appState.currentPage = \'menu\'; render();">Enrere</button>' +
+                       '<h2>🏊 Piscina</h2>' +
+                       '<div class="card"><div class="info-blue">📅 Dies: <strong>' + piscInfo.assistencia + '</strong></div>' +
+                       (piscInfo.horari ? '<div class="info-blue">⏰ Horari: <strong>' + piscInfo.horari + '</strong></div>' : '') +
+                       (piscInfo.recollida ? '<div class="info-blue">🚗 Recollida: <strong>' + piscInfo.recollida + '</strong></div>' : '') +
+                       (piscInfo.important ? '<div class="info-important">⚠️ Important: ' + piscInfo.important + '</div>' : '') +
+                       '</div>';
+            
+            // Información por días (para Manlleu)
+            if (campusId === 'manlleu' && (piscInfo.dimarts || piscInfo.dijous || piscInfo.dilluns)) {
+                html += '<h3 style="margin-top: 24px; margin-bottom: 16px; padding: 10px; background: linear-gradient(135deg, #4a9eff 0%, #2e7fcc 100%); color: white; border-radius: 10px;">Horaris de la piscina</h3>';
+                
+                // Dilluns - Opcional
+                html += '<div class="card" style="border-left: 6px solid #52c41a; margin-bottom: 16px;">' +
+                        '<div style="padding: 12px; background: #f1f8e9; border-radius: 10px; margin-bottom: 12px;">' +
+                        '<strong style="color: #558b2f;">Dilluns - OPCIONAL</strong>' +
+                        '</div>' +
+                        '<ul style="margin: 0; padding-left: 20px; list-style: none;">' +
+                        '<li style="margin: 8px 0;"><strong>🟢 Opcional per escollir segons si tenim forta onada de calor</strong></li>' +
+                        '<li style="margin: 8px 0;">⚠️ Cal portar roba de piscina cada dilluns per assegurar disponibilitat</li>' +
+                        '</ul></div>';
+                
+                // Dimarts
+                if (piscInfo.dimarts) {
+                    html += '<div class="card" style="border-left: 6px solid #7b1fa2; margin-bottom: 16px;">' +
+                            '<div style="padding: 12px; background: #f3e5f5; border-radius: 10px; margin-bottom: 12px;">' +
+                            '<strong style="color: #7b1fa2;">Dimarts - Piscina</strong>' +
+                            '</div>' +
+                            '<ul style="margin: 0; padding-left: 20px; list-style: none;">' +
+                            '<li style="margin: 8px 0;"><strong>🟣 GRUP PETITS-MITJANS</strong></li>' +
+                            '<li style="margin: 8px 0;">📍 Arribada: Camp Municipal Manlleu</li>' +
+                            '<li style="margin: 8px 0;">📍 Sortida: Piscina Municipal Manlleu (grups petits-mitjans)</li>' +
+                            '</ul></div>';
+                }
+                
+                // Dijous
+                if (piscInfo.dijous) {
+                    html += '<div class="card" style="border-left: 6px solid #e65100; margin-bottom: 16px;">' +
+                            '<div style="padding: 12px; background: #ffe0b2; border-radius: 10px; margin-bottom: 12px;">' +
+                            '<strong style="color: #e65100;">Dijous - Piscina</strong>' +
+                            '</div>' +
+                            '<ul style="margin: 0; padding-left: 20px; list-style: none;">' +
+                            '<li style="margin: 8px 0;"><strong>🟠 GRUP MITJANS-GRANS</strong></li>' +
+                            '<li style="margin: 8px 0;">📍 Arribada: Camp Municipal Manlleu</li>' +
+                            '<li style="margin: 8px 0;">📍 Sortida: Piscina Municipal Manlleu (grups mitjans-grans)</li>' +
+                            '</ul></div>';
+                }
+                
+                // Dimecres i divendres - NO PISCINA
+                html += '<div class="card" style="border-left: 6px solid #d32f2f; margin-bottom: 16px;">' +
+                        '<div style="padding: 12px; background: #ffebee; border-radius: 10px; margin-bottom: 12px;">' +
+                        '<strong style="color: #c2185b;">Dimecres i divendres</strong>' +
+                        '</div>' +
+                        '<ul style="margin: 0; padding-left: 20px; list-style: none;">' +
+                        '<li style="margin: 8px 0;"><strong>❌ NO PISCINA</strong></li>' +
+                        '<li style="margin: 8px 0;">Activitats al Camp Municipal Manlleu</li>' +
+                        '</ul></div>';
+            } else if (piscInfo.dimarts || piscInfo.dijous || piscInfo.dilluns) {
+                html += '<h3 style="margin-top: 24px; margin-bottom: 16px;">Informacio per dia</h3>';
+                
+                if (piscInfo.dimarts) {
+                    html += '<div class="card" style="border-left: 6px solid #4a9eff;">' +
+                            '<div style="padding: 8px; background: #e3f2fd; border-radius: 8px; margin-bottom: 10px;">' +
+                            '<strong style="color: #1565c0;">Dimarts</strong>' +
+                            '</div>' +
+                            '<p style="margin: 0; color: #1a1a1a;"><strong>' + piscInfo.dimarts + '</strong></p>' +
+                            '</div>';
+                }
+                
+                if (piscInfo.dijous) {
+                    html += '<div class="card" style="border-left: 6px solid #ffa500; margin-top: 12px;">' +
+                            '<div style="padding: 8px; background: #fff3e0; border-radius: 8px; margin-bottom: 10px;">' +
+                            '<strong style="color: #e65100;">Dijous</strong>' +
+                            '</div>' +
+                            '<p style="margin: 0; color: #1a1a1a;"><strong>' + piscInfo.dijous + '</strong></p>' +
+                            '</div>';
+                }
+                
+                if (piscInfo.dilluns) {
+                    html += '<div class="card" style="border-left: 6px solid #52c41a; margin-top: 12px;">' +
+                            '<div style="padding: 8px; background: #f1f8e9; border-radius: 8px; margin-bottom: 10px;">' +
+                            '<strong style="color: #558b2f;">Dilluns (Opcional)</strong>' +
+                            '</div>' +
+                            '<p style="margin: 0; color: #1a1a1a;"><strong>' + piscInfo.dilluns + '</strong></p>' +
+                            '</div>';
+                }
+            }
+            
+            html += '<div class="card"><div class="info-highlight">ℹ️ ' + piscInfo.nota + '</div></div>' +
+                    '<div class="card"><div class="info-success">📋 Cal portar: banyador/a, tovallola, xancles, protector solar i gorra</div></div>';
+            
+            return html;
+        }
+
+        function renderActivitats() {
+            const campusId = appState.selectedCampus.id;
+            const activitats = database.excursioPorCampus[campusId] || [];
+            
+            let html = '<button class="back-btn" onclick="appState.currentPage = \'menu\'; render();">Enrere</button>' +
+                       '<h2>🚌 Activitats Extres</h2>';
+            
+            activitats.forEach(a => {
+                const badgeColor = a.confirmed ? '#4caf50' : '#ffc107';
+                const badgeText = a.confirmed ? '✅ CONFIRMADA' : '⏳ PENDENT';
+                let info = a.info;
+                // Destacar el precio en negrita
+                info = info.replace(/45€ tot inclòs/g, '<strong style="color: #000000; font-size: 16px;">45€ tot inclòs</strong>');
+                
+                html += '<div class="card" style="' + (a.isNovetat ? 'border: 3px solid #e91e63; box-shadow: 0 8px 24px rgba(233, 30, 99, 0.2);' : '') + '">' +
+                        '<div class="card-header" style="' + (a.isNovetat ? 'background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%); color: white;' : '') + '">' +
+                        (a.isNovetat ? '⭐ ' : '') + a.nom + '</div>' +
+                        '<div class="card-content"><span class="badge" style="background: ' + badgeColor + '; color: white;">' + badgeText + '</span>' +
+                        '<div style="background: #f0f0f0; padding: 10px; border-radius: 8px; margin: 12px 0; border-left: 6px solid #ff9800;"><strong style="color: #ff9800;">📅 ' + a.data + '</strong></div>' +
+                        '<p style="font-size: 14px; color: #666;">' + info + '</p></div></div>';
+            });
+            
+            return html;
+        }
+
+        function renderXarxes() {
+            return '<button class="back-btn" onclick="appState.currentPage = \'menu\'; render();">Enrere</button>' +
+                   '<h2>📱 Segueix-nos</h2>' +
+                   '<div class="card"><p><strong>' + database.xarxes.handle + '</strong></p>' +
+                   '<p>' + database.xarxes.info + '</p></div>' +
+                   '<button style="width: 100%; padding: 20px; background: linear-gradient(135deg, #E4405F 0%, #833AB4 50%, #FD1D1D 100%); color: white; border: none; border-radius: 12px; font-weight: 900; font-size: 18px; cursor: pointer; margin-top: 20px; font-family: \'Montserrat\', sans-serif; display: flex; align-items: center; justify-content: center; gap: 12px;" onclick="window.open(\'https://www.instagram.com/afofutbol\', \'_blank\');">📷 @AFOFUTBOL</button>';
+        }
+
+        function goBack() {
+            appState.selectedCampus = null;
+            appState.currentPage = 'campus';
+            render();
+        }
+
+        function renderPage() {
+            if (!appState.selectedCampus) return renderCampusSelection();
+            if (appState.currentPage === 'menu') return renderMenuPrincipal();
+            if (appState.currentPage === 'quePortar') return renderQuePortar();
+            if (appState.currentPage === 'horari') return renderHorari();
+            if (appState.currentPage === 'estructura') return renderEstructura();
+            if (appState.currentPage === 'piscina') return renderPiscina();
+            if (appState.currentPage === 'activitats') return renderActivitats();
+            if (appState.currentPage === 'xarxes') return renderXarxes();
+            return renderCampusSelection();
+        }
+
+        function render() {
+            let html = '<div class="container">';
+            
+            // Agregar header con nombre de población si estamos dentro de una
+            if (appState.selectedCampus) {
+                html += '<div style="position: sticky; top: 0; z-index: 10; background: white; padding: 12px; margin: -24px -24px 20px -24px; border-bottom: 3px solid ' + appState.selectedCampus.color + '; border-radius: 0 0 12px 12px;">' +
+                        '<p style="text-align: center; margin: 0; font-weight: 900; font-size: 18px; color: #1a1a1a; letter-spacing: 1px;">' + appState.selectedCampus.emoji + ' ' + appState.selectedCampus.name.toUpperCase() + '</p>' +
+                        '</div>';
+            }
+            
+            html += renderPage();
+            
+            // Agregar botón Enrere al final si estamos en una población y no en el menú principal
+            if (appState.selectedCampus && appState.currentPage !== 'menu') {
+                html += '<div style="margin-top: 40px; margin-bottom: 20px;"><button class="back-btn" onclick="appState.currentPage = \'menu\'; render();" style="width: 100%;">Enrere</button></div>';
+            }
+            
+            html += '</div>';
+            
+            // Agregar botón de vista móvil/desktop
+            html = '<button class="view-toggle-btn" onclick="toggleViewMode()">📱/💻</button>' + html;
+            
+            // Agregar menú inferior si estamos en una población
+            if (appState.selectedCampus) {
+                html += '<div class="bottom-menu" style="border-top: 2px solid ' + appState.selectedCampus.color + ';">' +
+                        '<button class="bottom-menu-btn" onclick="appState.currentPage = \'quePortar\'; render();"><span class="bottom-menu-btn-icon">👕</span>Portar</button>' +
+                        '<button class="bottom-menu-btn" onclick="appState.currentPage = \'horari\'; render();"><span class="bottom-menu-btn-icon">⏰</span>Horari</button>' +
+                        '<button class="bottom-menu-btn" onclick="appState.currentPage = \'estructura\'; render();"><span class="bottom-menu-btn-icon">📅</span>Estructura</button>' +
+                        '<button class="bottom-menu-btn" onclick="appState.currentPage = \'piscina\'; render();"><span class="bottom-menu-btn-icon">🏊</span>Piscina</button>' +
+                        '<button class="bottom-menu-btn" onclick="appState.currentPage = \'activitats\'; render();"><span class="bottom-menu-btn-icon">🚌</span>Activitats</button>' +
+                        '<button class="bottom-menu-btn" onclick="window.open(\'https://www.instagram.com/afofutbol\', \'_blank\');"><span class="bottom-menu-btn-icon">📱</span>Instagram</button>' +
+                        '</div>';
+            }
+            
+            document.getElementById('app').innerHTML = html;
+        }
+        
+        function toggleViewMode() {
+            const container = document.querySelector('.container');
+            const viewBtn = document.querySelector('.view-toggle-btn');
+            
+            if (!container.style.maxWidth || container.style.maxWidth === '700px') {
+                container.style.maxWidth = '100%';
+                viewBtn.textContent = '💻';
+            } else {
+                container.style.maxWidth = '700px';
+                viewBtn.textContent = '📱/💻';
+            }
+        }
+
+        render();
+    </script>
+</body>
+</html>
